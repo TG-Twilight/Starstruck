@@ -14,6 +14,8 @@ export class Chime {
       this.ctx ??= new AudioContext();
       void this.ctx.resume();
       this.out ??= this.room(this.ctx);
+    } else if (this.ctx) {
+      void this.ctx.suspend();
     }
     return this.enabled;
   }
@@ -36,10 +38,11 @@ export class Chime {
 
   note(count: number, max: number) {
     if (!this.enabled || !this.ctx || !this.out) return;
+    if (!Number.isFinite(count) || !Number.isFinite(max) || count <= 0 || max <= 0) return;
     const t = this.ctx.currentTime;
     if (t - this.lastAt < 0.06) return;
     this.lastAt = t;
-    const loud = Math.log(count + 1) / Math.log(max + 1);
+    const loud = Math.max(0, Math.min(1, Math.log(count + 1) / Math.log(max + 1)));
     const step = Math.round(loud * 14);
     const semitones = SCALE[step % 5]! + 12 * Math.floor(step / 5);
     const osc = this.ctx.createOscillator();
@@ -50,6 +53,10 @@ export class Chime {
     env.gain.linearRampToValueAtTime(0.15 + loud * 0.6, t + 0.008);
     env.gain.exponentialRampToValueAtTime(0.001, t + 0.5 + loud * 0.9);
     osc.connect(env).connect(this.out);
+    osc.onended = () => {
+      osc.disconnect();
+      env.disconnect();
+    };
     osc.start(t);
     osc.stop(t + 1.5);
   }

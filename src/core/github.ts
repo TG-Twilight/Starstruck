@@ -100,10 +100,17 @@ export class GitHub {
 
   /** When a limited request may be repeated, or null if it was not limited. */
   private limitedUntil(res: Response, message: string): number | null {
-    const retryAfter = Number(res.headers.get('retry-after'));
-    if (retryAfter > 0) return Date.now() + retryAfter * 1000;
+    const rawRetry = res.headers.get('retry-after');
+    if (rawRetry) {
+      const retryAfter = Number(rawRetry);
+      if (retryAfter > 0) return Date.now() + retryAfter * 1000;
+      const retryDate = Date.parse(rawRetry);
+      if (Number.isFinite(retryDate) && retryDate > Date.now()) return retryDate;
+    }
     if (res.headers.get('x-ratelimit-remaining') === '0' && res.status !== 200) {
-      return Number(res.headers.get('x-ratelimit-reset')) * 1000 + 1000;
+      const reset = Number(res.headers.get('x-ratelimit-reset'));
+      if (reset > 0) return reset * 1000 + 1000;
+      return Date.now() + 60_000;
     }
     if (res.status === 429 || /rate limit/i.test(message)) return Date.now() + 60_000;
     return null;
@@ -249,9 +256,10 @@ export class GitHub {
       const message = body.errors?.map((e) => e.message).join('; ') ?? body.message ?? '';
       // An exhausted GraphQL budget arrives as 200 with an error in the body.
       const limited = body.errors?.some((e) => e.type === 'RATE_LIMITED');
+      const reset = Number(res.headers.get('x-ratelimit-reset'));
       const until =
-        limited && res.headers.get('x-ratelimit-reset')
-          ? Number(res.headers.get('x-ratelimit-reset')) * 1000 + 1000
+        limited && reset > 0
+          ? reset * 1000 + 1000
           : res.ok && !limited
             ? null
             : this.limitedUntil(res, message);

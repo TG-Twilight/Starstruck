@@ -83,7 +83,10 @@ export function factsOf(h: StarHistory, today = h.days.length - 1): Facts | null
 
   const showers: number[] = [];
   const floor = Math.max(5, mean * 4);
-  const ranked = days.map((n, i) => ({ n, i })).filter((d) => d.n >= floor);
+  const ranked = days
+    .slice(0, end)
+    .map((n, i) => ({ n, i }))
+    .filter((d) => d.n >= floor);
   ranked.sort((a, b) => b.n - a.n);
   for (const d of ranked) if (showers.every((s) => Math.abs(s - d.i) > 10)) showers.push(d.i);
 
@@ -119,7 +122,7 @@ export function factsOf(h: StarHistory, today = h.days.length - 1): Facts | null
 export const dayToDate = (h: StarHistory, day: number) => new Date((h.start + day * DAY) * 1000);
 export const isoDay = (d: Date) => d.toISOString().slice(0, 10);
 export const todayIndex = (h: StarHistory, now = Date.now()) =>
-  Math.min(h.days.length - 1, Math.floor((now / 1000 - h.start) / DAY));
+  h.days.length === 0 ? -1 : Math.max(0, Math.min(h.days.length - 1, Math.floor((now / 1000 - h.start) / DAY)));
 
 export interface MonthRow {
   month: string;
