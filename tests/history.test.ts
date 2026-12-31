@@ -56,5 +56,12 @@ describe('factsOf', () => {
     days[41] = 40;
     days[80] = 60;
     expect(factsOf({ start: sunday, days, total: 0 + days.reduce((a, b) => a + b) })!.showers).toEqual([80, 40]);
+    expect(factsOf({ start: sunday, days, total: 0 + days.reduce((a, b) => a + b) }, 50)!.showers).toEqual([40]);
+  });
+
+  it('clamps todayIndex to 0 when the local clock is behind the first star', () => {
+    const h = { start: sunday, days: [1, 2, 3], total: 6 };
+    expect(todayIndex(h, (sunday - DAY) * 1000)).toBe(0);
+    expect(byMonth(h, todayIndex(h, (sunday - DAY) * 1000))).toHaveLength(1);
   });
 });

@@ -86,6 +86,16 @@ describe('star history', () => {
     expect(waits[0]).toBeGreaterThan(29_000);
   });
 
+  it('falls back to a 60s wait instead of spinning when x-ratelimit-reset is missing', async () => {
+    let n = 0;
+    const { api, waits } = client(
+      () => (n++ === 0 ? json({ message: 'limit' }, 403, { 'x-ratelimit-remaining': '0' }) : json([])),
+      't',
+    );
+    await api.history(id);
+    expect(waits[0]).toBeGreaterThan(55_000);
+  });
+
   it('retries hiccups', async () => {
     let n = 0;
     const { api } = client(() => (n++ < 2 ? json({}, 502) : json([])));

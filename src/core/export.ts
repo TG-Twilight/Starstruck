@@ -43,7 +43,7 @@ function rows(people: Person[]): Cell[][] {
 function csvCell(v: Cell): string {
   if (v === null) return '';
   if (typeof v === 'number') return String(v);
-  const safe = /^[=+\-@\t\r]/.test(v) ? `'${v}` : v;
+  const safe = /^\s*[=+\-@\t\r]/.test(v) ? `'${v}` : v;
   return /[",\r\n]/.test(safe) ? `"${safe.replaceAll('"', '""')}"` : safe;
 }
 
@@ -63,8 +63,9 @@ export function toJson(repo: string, people: Person[]): string {
 
 const xml = (s: string) =>
   s
-    // Control characters are illegal in XML 1.0 and make Excel reject the file.
+    // Control characters and unpaired UTF-16 surrogates are illegal in XML 1.0 and make Excel reject the file.
     .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g, '')
+    .replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g, '')
     .replaceAll('&', '&amp;')
     .replaceAll('<', '&lt;')
     .replaceAll('>', '&gt;');
