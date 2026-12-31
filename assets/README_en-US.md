@@ -7,134 +7,113 @@
 <br>
 
 <p align="center">
-   <img src="https://img.jsdelivr.com/raw.githubusercontent.com/TG-Twilight/Starstruck/main/assets/Starstruck.png">
+  <a href="https://star.awads.cc"><img src="/assets/screenshot-title.png" alt="Starstruck title screen: someone on a hill at night looks up at a pixel-art galaxy made of stars"></a>
 </p>
 
 # 🧊 Starstruck
 
-*Most of this content was generated with ChatGPT — super handy! I just talked to it using the “Live” feature for a bit, and it wrote everything out. Total lifesaver — no way I’d type this much myself 😜.*
+👀 **Starstruck** turns the stars of any GitHub repo into a real night sky. If the repo is yours, it also recognises the famous developers among them.
 
-👀 **Starstruck** is a handy tool that helps you quickly find out **which famous developers have starred a GitHub repository**, along with some fun influence metrics.
+👉 Try it: **[star.awads.cc](https://star.awads.cc)**. Nothing to install.
 
 What’s it for? Simple:
 **For papers, presentations, social posts, or just plain flexing!**
 
-> “Even *that* dev starred our project!”  
-> “Our open-source repo is starred by 30 developers with 1k+ followers and 10k+ stars combined!”  
+> “Even *that* dev starred our project!”
+> “Our open-source repo is starred by 30 developers with 1k+ followers and 10k+ stars combined!”
 > “This isn’t bragging. It’s *data-driven storytelling*.”
 
 ---
 
-## 🚀 Project Recommendation: Web-based Starstruck (Vercel Supported)
+## 🌌 Look up
 
-A community member has forked and further developed this project into a **fully functional, web-based version of Starstruck**, which requires no local setup and can be deployed to Vercel instantly:
+Type `owner/repo`, or swap the domain in any GitHub link:
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/Rovniced/Star-struck-vercel)
+```
+https://github.com/TG-Twilight/AWAvenue-Ads-Rule
+https://star.awads.cc/TG-Twilight/AWAvenue-Ads-Rule
+```
 
-👉 GitHub Repository: [https://github.com/Rovniced/Star-struck-vercel](https://github.com/Rovniced/Star-struck-vercel)  
+<img src="/assets/screenshot-peak.png" alt="The galaxy of AWAvenue-Ads-Rule with the 364 stars of December 27, 2026 lit up in orange">
 
-👉 Live Demo: [https://star.awads.cc](https://star.awads.cc/)
+- **One light = one star**, no more and no less. Nothing up there is decoration.
+- **Galaxy**: time runs outward from the centre, one turn per year. Days when a repo blew up form glowing clusters.
+- **Skyline**: the same stars come down and line up into a chart you can read.
+- The person on the hill tells you when the first star came, which day was brightest, and how many meteor showers there have been.
+- Turn on sound to hear your repo grow up.
+- Export a 3:4 poster to share.
+
+No token needed. GitHub allows 60 requests an hour without one, enough for a few repos.
+
+## ✨ Name the stars
+
+This is what Starstruck was made for: who starred the repo, and how many stars and followers do they have themselves?
+
+> [!IMPORTANT]
+> On June 30, 2026, GitHub [announced](https://github.blog/changelog/2026-06-30-upcoming-access-restrictions-to-public-api-endpoints-and-ui-views/) that only a repo’s **admins and collaborators** can see who starred it. So this works for your own repos. Nobody can look up other people’s.
+
+1. Open your repo and click “Name the stars”.
+2. Follow the link to create a token. Name and permissions are filled in; under Repository access pick “Only select repositories” and tick just this one repo. One day of validity is plenty. GitHub hands the list only to tokens with Contents read and write, read-only is not enough; the site itself only reads and never changes your repo.
+3. Paste it and watch the names light up.
+
+Famous developers become the brightest stars. The roster can be sorted, searched and exported to Excel, CSV or JSON, and it writes your bragging lines for you.
+
+| Magnitude | Own stars or followers, whichever is higher |
+| --- | --- |
+| 1st | ≥ 10,000 |
+| 2nd | ≥ 1,000 |
+| 3rd | ≥ 100 |
+| 4th | ≥ 10 |
+| Faint | Everyone else, and they like you too |
+
+**Where does your token go?** Nowhere. The site has no backend. The token stays in the current tab, is sent only to `api.github.com`, and is gone when you close the page. The page’s CSP forbids connecting to anything else.
 
 ---
 
-## 🧠 How It Works
+## 🚀 Deploy your own
 
-1. You input any GitHub repository (e.g. `TG-Twilight/AWAvenue-Ads-Rule`).
-2. The script fetches **all users** who starred the project.
-3. It analyzes each user’s **total stars received** across all their own repos (aka "influence index").
-4. It also grabs each user’s **follower count**.
-5. Outputs to an Excel file, sorted by star count.
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/TG-Twilight/Starstruck)
 
----
+It’s a static site: no server, database or environment variables. Any other static host works too. Upload `dist/` and send every path to `index.html`.
 
-## 🛠️ How to Use
+## 🛠️ Development
 
-### 1. Install dependencies
+Requires Node.js 22 or later.
 
 ```bash
-pip install -r requirements.txt
+npm install
+npm run dev
+npm test
+npm run build
 ```
 
-Don’t have `pip`? Bro, go install [Python from the Microsoft Store](https://apps.microsoft.com/detail/9PNRBTZXMB4Z?hl=neutral&gl=HK&ocid=pdpshare) first!
-
-### 2. Add your GitHub Token
-
-Open `Starstruck.py` and replace:
-
-```python
-TOKEN = "your GitHub personal access token here"
-```
-
-with your actual token.
-
-> [Generate a GitHub Token here](https://github.com/settings/tokens) – use a classic token with `public_repo` permissions. Expiration date doesn’t matter much.
-
-### 3. Run the script
-
-```bash
-python Starstruck.py
-```
-
-Follow the prompts to enter a target repository (e.g. `TG-Twilight` and `AWAvenue-Ads-Rule`), and let the analysis run.
-
-Example output:
-
-```
-⭐ Top 10 users by total stars:
-Simon: 1290 stars, 12000 followers
-Twilight: 1066 stars, 8000 followers
-...
-✅ Data saved to TG-Twilight_AWAvenue-Ads-Rule_Starstruck.xlsx
-```
+| Directory | What’s inside |
+| --- | --- |
+| `src/core` | GitHub API, statistics and exports, independent of the UI |
+| `src/sky` | Galaxy layout, WebGL renderer, the hill and the stargazer |
+| `src/ui` | Title screen, dialogs, roster |
+| `src/i18n.ts` | Chinese and English copy. Run `npm run font` after adding new characters |
+| `legacy` | The Python script from 2025, kept for old times’ sake. It records failed lookups as 0 stars, so don’t rely on its numbers |
 
 ---
 
-## 📦 Output Example (Excel)
+## 🔒 Notes
 
-| Username | Total Stars | Followers |
-|----------|-------------|-----------|
-| Jager    | 114514      | 416       |
-| Steve    | 19198       | 2000      |
-| ...      | ...         | ...       |
-
----
-
-## ⚡ Features
-
-- ✅ Multithreaded (default: 20 threads)
-- ✅ Scales to big projects (handles thousands of stargazers)
-- ✅ Excel export – use however you like
-- ✅ Includes follower counts – see who’s GitHub-famous at a glance
-
----
-
-## 🔒 Notes & Tips
-
-- GitHub API has rate limits – **strongly recommend using a token**.
-- For repository names with spaces, replace them with `-`.
-- This tool is intended for **research, social analysis, and academic exploration**.
-- Do not use for shady purposes or spammy behavior. Please respect GitHub’s ToS.
-
----
-
-## 📎 TODOs
-
-- [ ] Filter org users vs individual devs
-- [ ] Add insights by location, language, etc.
-- [ ] Track each user's followers in more detail
-
----
+- All dates are UTC, same as GitHub.
+- People who took their star back are not counted.
+- GitHub lists at most the first 40,000 stargazers. The site tells you when a list is incomplete.
+- This tool is intended for research, social analysis and academic exploration. Please respect GitHub’s ToS.
 
 ## 🧊 What does “Starstruck” mean?
 
-> /ˈstɑː.strʌk/  
+> /ˈstɑː.strʌk/
 > “Awed or fascinated by someone famous.”
 
 A tool that lets you *see the stars*… through GitHub stars.
 
----
+## 🙏 Thanks
 
-## 📬 Contact
+- [Rovniced/Star-struck-vercel](https://github.com/Rovniced/Star-struck-vercel): the first web version, made by a community member. It used to run at star.awads.cc.
+- [Fusion Pixel](https://github.com/TakWolf/fusion-pixel-font): the pixel typeface, licensed under the [OFL](/src/assets/fusion-pixel.OFL.txt).
 
 Got suggestions, found a bug, or want to collaborate? Feel free to open an issue or PR!
-

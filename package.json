@@ -1,0 +1,32 @@
+{
+  "name": "starstruck",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "font": "node scripts/subset-font.mjs"
+  },
+  "dependencies": {
+    "@preact/signals": "^2.12.0",
+    "fflate": "^0.8.4",
+    "preact": "^11.3.0"
+  },
+  "devDependencies": {
+    "@octokit/graphql-schema": "^16.0.0",
+    "@preact/preset-vite": "^2.10.6",
+    "playwright-core": "^1.66.1",
+    "subset-font": "^2.10.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}
